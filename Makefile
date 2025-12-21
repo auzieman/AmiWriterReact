@@ -29,5 +29,4 @@ view/mainwin.o: view/mainwin.c view/mainwin.h model/document.h
 	gcc $(CFLAGS) -c view/mainwin.c -o view/mainwin.o
 
 clean:
-	delete AmiWriter quiet
-	delete $(OBJS) quiet
+	rm -f AmiWriter $(OBJS)

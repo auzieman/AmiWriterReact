@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<CodeBench_Project name="AmiWriterReact" path="PROGDIR:AmiWriterReact.cbp" created="0" lastmodified="0">
+	<plugin name="PROGDIR:Plugins/AmigaOS4SDK.CCPlugin" flags="0" />
+	<target run="AmiWriter" />
+	<homedir name="AmiWriterReact" />
+	<includedir name="AmiWriterReact/include" />
+	<compiler name="gcc:bin/gcc" switches="-O2 -Wall -Wextra -ISDK:Include/include_h -Iinclude" stack="32768" />
+	<linker switches="-lauto -lraauto" />
+	<debugger name="SDK:c/gdb"/>
+	<builder name="SDK:c/make -f" />
+	<environment />
+	<headers>
+		<subcategory name="include" />
+		<file name="controller/app.h" open="0" />
+		<file name="model/document.h" open="0" />
+		<file name="view/mainwin.h" open="0" />
+	</headers>
+	<sources>
+		<subcategory name="src" />
+		<file name="main.c" open="1" />
+		<file name="controller/app.c" open="0" />
+		<file name="model/document.c" open="0" />
+		<file name="view/mainwin.c" open="0" />
+	</sources>
+	<others>
+		<file name="Makefile" open="0" />
+		<file name="README.md" open="0" />
+	</others>
+	<flags value="0x0000000000078081" />
+	<buildscript name="Makefile" depth="3" open="1" current="0" top="0" left="0" line="1" row="0" />
+	<projectnotes open="0" />
+	<buildwindow open="1" />
+	<targets>
+		<target name="AmiWriter" linker="gcc:bin/gcc" switches="-lauto -lraauto" flags="0x00000002" >
+			<file name="main.c" />
+			<file name="controller/app.c" />
+			<file name="model/document.c" />
+			<file name="view/mainwin.c" />
+		</target>
+	</targets>
+	<logfile name="RAM Disk:Build.log" />
+	<search sensecase="1" replace_state="0"/>
+</CodeBench_Project>

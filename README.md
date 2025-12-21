@@ -1,4 +1,4 @@
-# AmiWriterMenu — ReAction text editor with menus (macro based)
+# AmiWriterReact — ReAction text editor with menus (macro based)
 
 This project is a basic text editor for **AmigaOS 4.x** built on top of
 the **ReAction** GUI system.  It extends the primer version (AmiWriterMacro)
@@ -14,7 +14,7 @@ manual `OpenClass()` usage.
 ## Directory structure
 
 ```text
-AmiWriterMenu/
+AmiWriterReact/
 ├── README.md         – this file
 ├── Makefile          – build rules for OS 4 SDK
 ├── main.c            – entry point; calls controller
@@ -31,11 +31,11 @@ AmiWriterMenu/
 
 ## Building
 
-To compile this project on your AmigaOS 4 system (for example on an
+To compile this project on your AmigaOS 4 system (for example on an
 A1222), open a shell and type:
 
 ```sh
-cd AmiWriterMacro
+cd AmiWriterReact
 make
 ```
 
@@ -66,7 +66,7 @@ After building, run `AmiWriter` to launch the program.
 
 ## Future work
 
-Once this version is running reliably, you can explore the modern OS 4
+Once this version is running reliably, you can explore the modern OS 4
 practices:
 
 * Replace the macros with manual `OpenClass()` calls and `NewObject()`

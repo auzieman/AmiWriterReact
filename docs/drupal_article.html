@@ -1,0 +1,96 @@
+<p><strong>Intro</strong><br />
+AmiWriterReact is a lightweight ReAction-based text editor for AmigaOS 4.x. It uses
+the OS4 SDK, ReAction macros, and a simple MVC-style layout (controller/model/view).
+This build focuses on the fundamentals: menus, file I/O, and a clean controller/view split.</p>
+
+<p><strong>What We Built</strong></p>
+<ul>
+  <li>ReAction window with menus and toolbar</li>
+  <li>File open/save via asl.library requester</li>
+  <li>Copy/Paste/Undo actions</li>
+  <li>Simple document model and status messages</li>
+  <li>Controller-driven app flow (clear MVC separation)</li>
+</ul>
+
+<p><strong>Build Notes</strong></p>
+<pre><code>cd AmiWriterReact
+make</code></pre>
+
+<p><strong>Workflow Notes</strong><br />
+We kept the loop tight: edit on Linux, build with the OS4 SDK, then test on real
+hardware (A1222). Pete’s FTP made moving builds and screenshots fast.</p>
+
+<p><strong>Debugging</strong><br />
+When something crashed or behaved oddly, we used GDB on target:</p>
+
+<pre><code>gdb --args AmiWriterReact
+run</code></pre>
+
+<p>If it crashes:</p>
+<pre><code>bt full</code></pre>
+
+<p>To capture a full backtrace:</p>
+<pre><code>set logging file gdb_bt.txt
+set logging on
+bt full
+set logging off</code></pre>
+
+<p><strong>SDK Walkthrough (quick build‑up)</strong><br />
+Like a classic magazine article, this is the “build it up” view without every line.</p>
+
+<p><strong>Code Structure: React vs MUI</strong><br />
+AmiWriterReact splits work across files (controller/model/view) to keep ReAction UI
+logic readable, while AmiWriterMUI intentionally stays in a single <code>main.c</code>
+to emphasize a compact tutorial flow. Different structure, same goal: clarity.</p>
+
+<p><strong>1) Open libraries and interfaces</strong><br />
+ReAction apps still need clean library open/close. This project keeps it simple
+and centralized so errors are easier to spot.</p>
+
+<pre><code>struct Library *IntuitionBase = NULL;
+struct IntuitionIFace *IIntuition = NULL;
+
+IntuitionBase = OpenLibrary("intuition.library", 50);
+IIntuition = (struct IntuitionIFace *)GetInterface((struct Library *)IntuitionBase, "main", 1, NULL);</code></pre>
+
+<p><strong>2) Build the window + gadgets</strong><br />
+The UI is assembled with ReAction macros and a clear controller/view split.
+Menu, toolbar, and the text gadget are wired in one place for readability.</p>
+
+<pre><code>Object *window = WindowObject,
+    WA_Title, "AmiWriterReact",
+    WindowContents, VGroup,
+        Child, toolbar,
+        Child, editor_gadget,
+    End,
+End;</code></pre>
+
+<p><strong>3) Run the input loop</strong><br />
+The main loop waits on the window’s signal mask and routes actions from menus
+and buttons into the controller.</p>
+
+<pre><code>ULONG sigs = 0;
+GetAttr(WINDOW_SigMask, window, &amp;sigs);
+while (running)
+{
+    ULONG rc = RA_HandleInput(window, &amp;sigs);
+    // handle menu IDs + gadget IDs
+}</code></pre>
+
+<p><strong>4) File IO via ASL</strong><br />
+Open/Save uses asl.library and feeds the selected path into the document model.</p>
+
+<pre><code>if (pick_file("Open file", FALSE, path, sizeof(path)))
+    load_document(path);</code></pre>
+
+<p>That’s the basic structure: open libs, build the UI, wire actions, and keep
+the app logic in a clean controller path.</p>
+
+<p><strong>Screenshots</strong></p>
+<p>[SCREENSHOT_PLACEHOLDER]</p>
+
+<p><strong>Video</strong><br />
+Watch the walkthrough: <a href="https://youtu.be/Wb904ngIYY0" target="_blank" rel="noopener noreferrer">https://youtu.be/Wb904ngIYY0</a></p>
+
+<p><strong>Repo</strong><br />
+Source: <a href="https://dtlab.auzietek.com/auzieman/AmiWriterReact" rel="noopener noreferrer" target="_blank">https://dtlab.auzietek.com/auzieman/AmiWriterReact</a></p>
