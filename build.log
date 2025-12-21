@@ -1,0 +1,58 @@
+gcc -O2 -Wall -Wextra -ISDK:Include/include_h -c view/mainwin.c -o view/mainwin.o
+view/mainwin.c: In function ‘RefreshEditor’:
+view/mainwin.c:159:9: error: ‘TEXTEDITOR_Contents’ undeclared (first use in this function); did you mean ‘GA_TEXTEDITOR_Contents’?
+  159 |         TEXTEDITOR_Contents, (ULONG)editor_buffer,
+      |         ^~~~~~~~~~~~~~~~~~~
+      |         GA_TEXTEDITOR_Contents
+view/mainwin.c:159:9: note: each undeclared identifier is reported only once for each function it appears in
+view/mainwin.c:160:9: warning: passing argument 2 of ‘IIntuition->SetGadgetAttrs’ from incompatible pointer type [-Wincompatible-pointer-types]
+  160 |         TAG_END);
+      |         ^~~~~~~
+      |         |
+      |         Object * {aka long unsigned int *}
+view/mainwin.c:160:9: note: expected ‘struct Gadget *’ but argument is of type ‘Object *’ {aka ‘long unsigned int *’}
+view/mainwin.c: In function ‘ViewUpdateStatus’:
+view/mainwin.c:187:9: warning: passing argument 2 of ‘IIntuition->SetGadgetAttrs’ from incompatible pointer type [-Wincompatible-pointer-types]
+  187 |         TAG_END);
+      |         ^~~~~~~
+      |         |
+      |         Object * {aka long unsigned int *}
+view/mainwin.c:187:9: note: expected ‘struct Gadget *’ but argument is of type ‘Object *’ {aka ‘long unsigned int *’}
+view/mainwin.c: In function ‘SyncDocumentFromEditor’:
+view/mainwin.c:201:9: error: ‘TEXTEDITOR_Contents’ undeclared (first use in this function); did you mean ‘GA_TEXTEDITOR_Contents’?
+  201 |         TEXTEDITOR_Contents, (ULONG *)&contents,
+      |         ^~~~~~~~~~~~~~~~~~~
+      |         GA_TEXTEDITOR_Contents
+view/mainwin.c: In function ‘BuildObjects’:
+view/mainwin.c:438:45: warning: passing argument 4 of ‘IIntuition->OpenClass’ from incompatible pointer type [-Wincompatible-pointer-types]
+  438 |                                             &TextEdBase, &ITextEd);
+      |                                             ^
+      |                                             |
+      |                                             struct Library **
+view/mainwin.c:438:45: note: expected ‘Class **’ {aka ‘struct IClass **’} but argument is of type ‘struct Library **’
+view/mainwin.c:437:23: error: too many arguments to function ‘IIntuition->OpenClass’
+  437 |         TextEdClass = IIntuition->OpenClass("texteditor.gadget", 0,
+      |                       ^~~~~~~~~~
+view/mainwin.c:437:21: warning: assignment to ‘Class *’ {aka ‘struct IClass *’} from incompatible pointer type ‘struct ClassLibrary *’ [-Wincompatible-pointer-types]
+  437 |         TextEdClass = IIntuition->OpenClass("texteditor.gadget", 0,
+      |                     ^
+view/mainwin.c:494:17: error: ‘TEXTEDITOR_Contents’ undeclared (first use in this function); did you mean ‘GA_TEXTEDITOR_Contents’?
+  494 |                 TEXTEDITOR_Contents,  (ULONG)editor_buffer,
+      |                 ^~~~~~~~~~~~~~~~~~~
+      |                 GA_TEXTEDITOR_Contents
+view/mainwin.c:496:17: error: ‘TEXTEDITOR_WordWrap’ undeclared (first use in this function); did you mean ‘GA_TEXTEDITOR_ExportWrap’?
+  496 |                 TEXTEDITOR_WordWrap, TRUE,
+      |                 ^~~~~~~~~~~~~~~~~~~
+      |                 GA_TEXTEDITOR_ExportWrap
+view/mainwin.c:497:17: error: ‘TEXTEDITOR_VertScroller’ undeclared (first use in this function); did you mean ‘GA_TEXTEDITOR_VertScroller’?
+  497 |                 TEXTEDITOR_VertScroller, TRUE,
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~
+      |                 GA_TEXTEDITOR_VertScroller
+view/mainwin.c: In function ‘DisposeObjects’:
+view/mainwin.c:540:9: warning: passing argument 2 of ‘IIntuition->CloseClass’ from incompatible pointer type [-Wincompatible-pointer-types]
+  540 |         IIntuition->CloseClass(TextEdClass);
+      |         ^~~~~~~~~~
+      |         |
+      |         Class * {aka struct IClass *}
+view/mainwin.c:540:9: note: expected ‘struct ClassLibrary *’ but argument is of type ‘Class *’ {aka ‘struct IClass *’}
+make: *** [Makefile:29: view/mainwin.o] Error 1
